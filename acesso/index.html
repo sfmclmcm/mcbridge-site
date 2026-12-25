@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- ================= SEO (item 6) ================= -->
+<title>MCBridge — Integração com a API do Salesforce Marketing Cloud</title>
+<meta name="description" content="MCBridge conecta o Salesforce Marketing Cloud a Topsort, WhatsApp e CRMs via API. Carregue Data Extensions em massa, dispare eventos e sincronize BUs. Teste grátis por 30 dias." />
+<link rel="canonical" href="https://mcbridge.com.br/acesso" />
+
+<!-- Open Graph / redes sociais -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MCBridge" />
+<meta property="og:title" content="MCBridge — Integração com a API do Salesforce Marketing Cloud" />
+<meta property="og:description" content="Middleware de integração para o Salesforce Marketing Cloud via API. Teste grátis por 30 dias." />
+<meta property="og:url" content="https://mcbridge.com.br/acesso" />
+<meta property="og:image" content="https://mcbridge.com.br/og-mcbridge.png" /><!-- TODO: imagem OG 1200x630 -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MCBridge — Integração com a API do Salesforce Marketing Cloud" />
+<meta name="twitter:description" content="Middleware de integração para o Salesforce Marketing Cloud via API. Teste grátis por 30 dias." />
+
+<meta name="robots" content="index,follow" />
+
+<!-- JSON-LD: ajuda a busca a entender o produto -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MCBridge",
+  "applicationCategory": "BusinessApplication",
+  "description": "Middleware de integração para o Salesforce Marketing Cloud via API: Data Extensions em massa, eventos e sincronização de BUs.",
+  "offers": { "@type": "AggregateOffer", "priceCurrency": "BRL" },
+  "url": "https://mcbridge.com.br/acesso"
+}
+</script>
+
+<style>
+  :root{
+    --navy:#163C6C; --navy-700:#112f54; --blue:#1A95FE; --blue-600:#1577D6;
+    --ink:#0f1b2d; --muted:#5b6b82; --line:#e4e9f1; --bg:#ffffff; --bg-soft:#f5f8fc;
+    --ok:#1aa06d; --radius:14px; --maxw:1120px;
+    --shadow:0 1px 2px rgba(16,30,54,.04),0 8px 28px rgba(16,30,54,.07);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue-600);text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;
+    border-radius:10px;padding:.8rem 1.25rem;border:1px solid transparent;cursor:pointer;font-size:1rem;transition:.15s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-600)}
+  .btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#c9d4e4}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
+
+  /* Header */
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--navy);font-size:1.15rem;letter-spacing:-.01em}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--blue));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.95rem}
+  .nav-links{display:flex;align-items:center;gap:1.4rem}
+  .nav-links a{color:var(--ink);font-weight:500;font-size:.95rem}
+  .nav-links a:hover{color:var(--blue-600)}
+  @media(max-width:720px){.nav-links a.hide-sm{display:none}}
+
+  /* Hero */
+  .hero{background:
+      radial-gradient(1100px 420px at 80% -10%, rgba(26,149,254,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg-soft),#fff);
+    border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:72px 0 64px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:48px 0}}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.1rem);color:var(--navy);margin:.6rem 0 1rem}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1.6rem;max-width:36ch}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .hero-note{font-size:.85rem;color:var(--muted);margin-top:.9rem}
+  .mock{background:var(--navy);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--navy-700)}
+  .mock-top{display:flex;gap:.4rem;padding:.7rem .9rem;background:var(--navy-700)}
+  .mock-top .mock-dot{opacity:.9}
+  .mock-dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:#33507e}
+  .mock-body{padding:18px;color:#cfe0f5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;line-height:1.7}
+  .mock-body .k{color:#7fb6ff}.mock-body .s{color:#8ee6b8}.mock-body .m{color:#9fb0c9}
+
+  /* Section */
+  section{padding:68px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 42px}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin:.5rem 0 .6rem}
+  .sec-head p{color:var(--muted);font-size:1.05rem;margin:0}
+
+  /* Features */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:820px){.feat-grid{grid-template-columns:1fr}}
+  .feat{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+  .feat .ic{width:42px;height:42px;border-radius:10px;background:#eaf2fe;color:var(--blue-600);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+  .feat h3{font-size:1.1rem;color:var(--navy);margin-bottom:.4rem}
+  .feat p{color:var(--muted);margin:0;font-size:.97rem}
+
+  /* Pricing (item 1) */
+  #precos{background:var(--bg-soft)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  @media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .plan.feature{border:2px solid var(--blue);box-shadow:0 10px 34px rgba(26,149,254,.16)}
+  .plan .tag{position:relative;top:-10px;align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:.2rem .6rem}
+  .plan h3{font-size:1.25rem;color:var(--navy)}
+  .plan .desc{color:var(--muted);font-size:.92rem;min-height:40px;margin:.3rem 0 1rem}
+  .plan .price{font-size:2.1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .plan .price small{font-size:.9rem;font-weight:500;color:var(--muted)}
+  .plan ul{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-direction:column;gap:.6rem}
+  .plan li{display:flex;gap:.55rem;color:var(--ink);font-size:.95rem}
+  .plan li svg{flex:0 0 auto;margin-top:3px}
+  .plan .btn{width:100%}
+  .price-foot{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+
+  /* Form (item 2) */
+  #acesso{background:linear-gradient(180deg,#fff,var(--bg-soft))}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  @media(max-width:820px){.form-grid{grid-template-columns:1fr;gap:28px}}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:var(--shadow)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:.35rem}
+  .field input,.field select{width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:10px;font-size:1rem;color:var(--ink);background:#fff}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,149,254,.15)}
+  .field .err{color:#c0392b;font-size:.82rem;margin-top:.3rem;display:none}
+  .form-note{font-size:.82rem;color:var(--muted);margin-top:.6rem}
+  .benefits li{display:flex;gap:.6rem;color:var(--ink);margin:.7rem 0}
+  .benefits li b{color:var(--navy)}
+  .form-msg{display:none;padding:.8rem 1rem;border-radius:10px;font-size:.92rem;margin-bottom:14px}
+  .form-msg.show{display:block}
+  .form-msg.error{background:#fdecea;color:#b0281a;border:1px solid #f5c6c0}
+  /* Confirmação (item 2) */
+  .confirm{display:none;text-align:center;padding:14px}
+  .confirm.show{display:block}
+  .confirm .check{width:66px;height:66px;border-radius:50%;background:#e7f7ef;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:2rem}
+  .confirm h3{color:var(--navy);font-size:1.4rem;margin-bottom:.5rem}
+  .confirm p{color:var(--muted);margin:0 auto;max-width:34ch}
+
+  /* Footer */
+  footer{background:var(--navy);color:#cdddf2;padding:48px 0 28px}
+  .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  footer .brand{color:#fff}
+  footer .brand .mark{background:#fff;color:var(--navy)}
+  .foot-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+  .foot-links a{color:#cdddf2;font-size:.92rem}
+  .foot-links a:hover{color:#fff}
+  .disclaimer{border-top:1px solid var(--navy-700);margin-top:28px;padding-top:18px;font-size:.82rem;color:#9fb6d4;line-height:1.6}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="MCBridge">
+      <span class="mark">M</span> MCBridge
+    </a>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#recursos">Recursos</a>
+      <a href="#precos">Preços</a>
+      <a class="hide-sm" href="https://api.mcbridge.com.br/docs.html">Docs</a>
+      <a class="btn btn-primary" href="#acesso" style="padding:.5rem 1rem">Teste grátis</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ===================== HERO (CTA único acima da dobra) ===================== -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Integração para Salesforce Marketing Cloud</span>
+      <h1>Conecte o Marketing Cloud a tudo, pela API.</h1>
+      <p class="lead">Carregue Data Extensions em massa, dispare eventos e sincronize múltiplas BUs com Topsort, WhatsApp e seu CRM — sem planilha, sem job manual.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#acesso">Começar teste grátis</a>
+        <a class="btn btn-ghost" href="#precos">Ver planos</a>
+      </div>
+      <p class="hero-note">Teste grátis por 30 dias · Sem cartão · Cancelamento a qualquer momento.</p>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+      <div class="mock-body">
+        <div><span class="m"># carga em massa numa Data Extension</span></div>
+        <div><span class="k">POST</span> /v1/de/upsert</div>
+        <div>&nbsp;&nbsp;"bu": <span class="s">"minha-bu"</span>,</div>
+        <div>&nbsp;&nbsp;"rows": <span class="s">[ 50.000 registros ]</span></div>
+        <div><span class="m">→ 202 Accepted · job enfileirado</span></div>
+        <div>&nbsp;</div>
+        <div><span class="k">GET</span> /v1/jobs/{id} <span class="m">→ completed ✓</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RECURSOS ===================== -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Por que MCBridge</span>
+      <h2>Feito para quem opera o Marketing Cloud em escala</h2>
+      <p>A ponte entre a API do SFMC e os sistemas que o seu time usa todo dia.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ic">⚡</div><h3>Cargas em massa</h3><p>Upsert assíncrono de Data Extensions com fila, retries e throttle por BU. Milhares de linhas sem travar.</p></div>
+      <div class="feat"><div class="ic">🔗</div><h3>Multi-BU</h3><p>Gerencie várias Business Units com chaves separadas e limites por cliente, num painel só.</p></div>
+      <div class="feat"><div class="ic">🛡️</div><h3>Seguro por padrão</h3><p>Chaves hashed, IP allowlist, rate limit e logs de auditoria. Desligue um cliente inteiro com um clique.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PREÇOS (item 1) ===================== -->
+<section id="precos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Planos</span>
+      <h2>Preço simples, por volume e BUs</h2>
+      <p>Comece pequeno e cresça. Todos os planos incluem a API completa, o painel e 30 dias grátis.</p>
+    </div>
+    <div class="price-grid" id="price-grid"><!-- renderizado via JS a partir de PRICING --></div>
+    <p class="price-foot">Valores em reais, por mês. Precisa de mais volume ou SLA dedicado? <a href="#acesso">Fale com a gente</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== TESTE GRÁTIS (item 2) ===================== -->
+<section id="acesso">
+  <div class="wrap form-grid">
+    <div>
+      <span class="eyebrow">Teste grátis 30 dias</span>
+      <h2 style="color:var(--navy);font-size:clamp(1.6rem,3vw,2.2rem);margin:.5rem 0 1rem">Comece seu teste grátis de 30 dias</h2>
+      <p style="color:var(--muted);font-size:1.05rem;margin:0 0 1.2rem">Preencha e liberamos seu teste, com onboarding guiado da primeira carga. Resposta em até 1 dia útil.</p>
+      <ul class="benefits" style="list-style:none;padding:0;margin:0">
+        <li>✅ <span><b>30 dias grátis</b>, sem cartão</span></li>
+        <li>✅ <span><b>Onboarding guiado</b> da primeira carga</span></li>
+        <li>✅ <span><b>API + painel</b> liberados assim que aprovado</span></li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <div id="formMsg" class="form-msg"></div>
+
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required />
+          <div class="err" data-for="nome">Informe seu nome.</div>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+          <div class="err" data-for="email">Informe um e-mail válido.</div>
+        </div>
+        <div class="field">
+          <label for="empresa">Empresa</label>
+          <input id="empresa" name="empresa" type="text" autocomplete="organization" required />
+          <div class="err" data-for="empresa">Informe a empresa.</div>
+        </div>
+        <div class="field">
+          <label for="bus">Quantidade de BUs</label>
+          <select id="bus" name="bus" required>
+            <option value="" selected disabled>Selecione…</option>
+            <option value="1">1 BU</option>
+            <option value="2-5">2 a 5 BUs</option>
+            <option value="6-15">6 a 15 BUs</option>
+            <option value="16+">16+ BUs</option>
+          </select>
+          <div class="err" data-for="bus">Selecione a quantidade de BUs.</div>
+        </div>
+        <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%;margin-top:4px">Começar teste grátis</button>
+        <p class="form-note">Ao enviar, você concorda em ser contatado sobre o MCBridge. Nada de spam.</p>
+      </form>
+
+      <!-- Tela de confirmação (item 2) -->
+      <div class="confirm" id="confirm">
+        <div class="check">✓</div>
+        <h3>Teste solicitado!</h3>
+        <p>Obrigado. Vamos analisar e liberar seu teste de 30 dias em até <b>1 dia útil</b> no e-mail informado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER (item 7) ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><span class="mark">M</span> MCBridge</div>
+        <p style="color:#9fb6d4;font-size:.9rem;margin:.7rem 0 0;max-width:34ch">Middleware de integração para o Salesforce Marketing Cloud. Uma solução Bridgenow.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#recursos">Recursos</a>
+        <a href="#precos">Preços</a>
+        <a href="https://api.mcbridge.com.br/docs.html">Documentação</a>
+        <a href="#acesso">Teste grátis</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      MCBridge e Bridgenow são marcas independentes. <strong>Não somos afiliados, patrocinados ou endossados pela Salesforce, Inc.</strong> Salesforce, Marketing Cloud e produtos relacionados são marcas da Salesforce, Inc.<br/>
+      © <span id="year"></span> MCBridge · Bridgenow. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG DE PREÇOS — item 1
+   >>> Edite só os números/linhas aqui. Nada de mexer no HTML. <<<
+   'preco' é texto livre (ex.: "R$ 1.200", "Sob consulta").
+   'destaque:true' coloca a borda azul e o selo no plano do meio.
+   ============================================================ */
+const PRICING = [
+  {
+    nome: "Starter",
+    desc: "Para quem está começando a integrar a primeira BU.",
+    preco: "R$ 490",
+    periodo: "/mês",
+    destaque: false,
+    inclui: [
+      "Até 100 mil requisições / mês",
+      "1 Business Unit",
+      "Cargas em massa + eventos",
+      "Suporte por e-mail"
+    ],
+    cta: "Começar teste grátis"
+  },
+  {
+    nome: "Pro",
+    desc: "Para operações com várias BUs e volume constante.",
+    preco: "R$ 1.900",
+    periodo: "/mês",
+    destaque: true,
+    inclui: [
+      "Até 2 milhões de requisições / mês",
+      "Até 10 Business Units",
+      "Throttle e limites por BU",
+      "Suporte prioritário (horário comercial)"
+    ],
+    cta: "Começar teste grátis"
+  },
+  {
+    nome: "Enterprise",
+    desc: "Para alto volume, SLA e requisitos de segurança.",
+    preco: "Sob consulta",
+    periodo: "",
+    destaque: false,
+    inclui: [
+      "Volume sob medida",
+      "BUs ilimitadas",
+      "IP allowlist, auditoria e SSO",
+      "SLA e suporte dedicado"
+    ],
+    cta: "Falar com vendas"
+  }
+];
+
+/* ---- render dos planos ---- */
+(function renderPricing(){
+  const check = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1577D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const grid = document.getElementById('price-grid');
+  grid.innerHTML = PRICING.map(p => `
+    <div class="plan ${p.destaque ? 'feature':''}">
+      ${p.destaque ? '<span class="tag">Mais popular</span>' : ''}
+      <h3>${p.nome}</h3>
+      <div class="desc">${p.desc}</div>
+      <div class="price">${p.preco}<small>${p.periodo||''}</small></div>
+      <ul>${p.inclui.map(i=>`<li>${check}<span>${i}</span></li>`).join('')}</ul>
+      <a class="btn ${p.destaque?'btn-primary':'btn-ghost'}" href="#acesso">${p.cta}</a>
+    </div>`).join('');
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============================================================
+   FORM "Teste grátis" — item 2
+   Posta em POST /v1/leads  (mesmo domínio da API).
+   Resposta 2xx -> tela de confirmação.
+   ============================================================ */
+const LEADS_ENDPOINT = "https://api.mcbridge.com.br/v1/leads";  // <<< endpoint do backend
+
+const form = document.getElementById('leadForm');
+const msg = document.getElementById('formMsg');
+const confirmEl = document.getElementById('confirm');
+const submitBtn = document.getElementById('submitBtn');
+
+function showErr(name, on){
+  const el = document.querySelector(`.err[data-for="${name}"]`);
+  if(el) el.style.display = on ? 'block' : 'none';
+}
+function isValidEmail(v){
+  // valida só o formato: tem @, domínio e ponto. Aceita qualquer provedor.
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+}
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  msg.className = 'form-msg';
+  const data = {
+    nome: form.nome.value.trim(),
+    email: form.email.value.trim(),
+    empresa: form.empresa.value.trim(),
+    bus: form.bus.value
+  };
+  // validação client-side
+  let ok = true;
+  showErr('nome', !data.nome); if(!data.nome) ok=false;
+  const emailOk = isValidEmail(data.email); showErr('email', !emailOk); if(!emailOk) ok=false;
+  showErr('empresa', !data.empresa); if(!data.empresa) ok=false;
+  showErr('bus', !data.bus); if(!data.bus) ok=false;
+  if(!ok) return;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando…';
+  try{
+    const r = await fetch(LEADS_ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({...data, origem:'landing', bus_faixa:data.bus})
+    });
+    if(r.ok){
+      form.style.display = 'none';
+      confirmEl.classList.add('show');
+    } else {
+      const body = await r.json().catch(()=>({}));
+      // 422 do backend vem como lista de erros; so string vira mensagem.
+      const det = body.detail?.error || (typeof body.detail === 'string' ? body.detail : '');
+      msg.textContent = (r.status === 429 ? 'Muitas tentativas. Aguarde um minuto e tente de novo.'
+        : r.status === 422 ? 'Confira os dados informados e tente de novo.'
+        : det) || 'Não foi possível enviar agora. Tente novamente em instantes.';
+      msg.classList.add('show','error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Começar teste grátis';
+    }
+  }catch(err){
+    msg.textContent = 'Falha de conexão. Verifique sua internet e tente novamente.';
+    msg.classList.add('show','error');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Começar teste grátis';
+  }
+});
+</script>
+</body>
+</html>
