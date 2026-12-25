@@ -109,6 +109,30 @@
     .step h4 { font-size: 18px; color: var(--navy); margin-bottom: 8px; font-weight: 700; }
     .step p { color: var(--muted); font-size: 14.5px; max-width: 300px; margin: 0 auto; }
 
+    /* ===== Segurança ===== */
+    .sec-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .sec { background:#fff; border:1px solid var(--border); border-radius:14px; padding:22px; }
+    .sec .sico { width:38px; height:38px; border-radius:10px; background:var(--tint); color:var(--blue); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+    .sec h4 { font-size:15.5px; color:var(--navy); margin-bottom:4px; font-weight:700; }
+    .sec p { font-size:13.5px; color:var(--muted); }
+
+    /* ===== Planos (resumo) ===== */
+    .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:stretch; }
+    .plan { background:#fff; border:1px solid var(--border); border-radius:16px; padding:28px; display:flex; flex-direction:column; }
+    .plan.feature { border:2px solid var(--blue); box-shadow:0 12px 32px rgba(1,118,211,0.14); }
+    .plan .ptag { align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:#fff; background:var(--blue); border-radius:999px; padding:3px 10px; margin-bottom:10px; }
+    .plan h3 { font-size:19px; color:var(--navy); font-weight:700; }
+    .plan .pdesc { color:var(--muted); font-size:14px; margin:4px 0 14px; min-height:40px; }
+    .plan .price { font-size:30px; font-weight:800; color:var(--navy); letter-spacing:-.5px; }
+    .plan .price small { font-size:14px; font-weight:500; color:var(--muted); }
+    .plan ul { list-style:none; margin:16px 0 22px; display:flex; flex-direction:column; gap:8px; font-size:14.5px; }
+    .plan li::before { content:"✓"; color:var(--blue); font-weight:700; margin-right:8px; }
+    .plan .btn { margin-top:auto; justify-content:center; }
+    .btn-outline { background:#fff; color:var(--navy); border:1px solid var(--border); box-shadow:none; }
+    .btn-outline:hover { border-color:#9cc3ec; }
+    .plans-foot { text-align:center; color:var(--muted); font-size:14px; margin-top:22px; }
+    .plans-foot a { color:var(--blue); font-weight:600; }
+
     /* ===== CTA ===== */
     .cta-block { background: linear-gradient(160deg, #032D60, #064a9e); color: #fff; border-radius: 24px; padding: 64px 40px; text-align: center; box-shadow: 0 20px 50px rgba(3,45,96,0.25); }
     .cta-block h2 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; letter-spacing: -0.5px; }
@@ -127,7 +151,8 @@
 
     /* ===== Responsive ===== */
     @media (max-width: 860px) {
-      .grid-3, .steps { grid-template-columns: 1fr; }
+      .grid-3, .steps, .plans { grid-template-columns: 1fr; }
+      .sec-grid { grid-template-columns: 1fr 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
       section.block { padding: 60px 0; }
       .hero { padding: 72px 0 84px; }
@@ -171,6 +196,7 @@
         <a href="#problemas">Problemas</a>
         <a href="#funcionalidades">Funcionalidades</a>
         <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
         <a href="https://api.mcbridge.com.br/docs.html">Documentação</a>
         <a href="/acesso#acesso" class="cta">Teste grátis 30 dias</a>
       </nav>
@@ -182,11 +208,12 @@
     <div class="wrap">
       <span class="eyebrow">Middleware para Salesforce Marketing Cloud</span>
       <h1>MCBridge: a ponte entre seus sistemas e o <span class="accent">Salesforce Marketing Cloud</span></h1>
-      <p class="sub">Uma API única e previsível que abstrai a complexidade do SFMC — autenticação, manipulação de dados e envios — para que sua equipe integre em dias, não em meses.</p>
+      <p class="sub">Uma API única e previsível que abstrai a complexidade do SFMC — autenticação, cargas em massa em Data Extensions, eventos e envios — com integrações prontas para Topsort e WhatsApp, e seu CRM ou e-commerce conectado pela API REST.</p>
       <div class="hero-actions">
         <a href="/acesso#acesso" class="btn btn-primary">Teste grátis 30 dias</a>
-        <a href="https://api.mcbridge.com.br/docs.html" class="btn btn-ghost">Ver documentação</a>
+        <a href="#planos" class="btn btn-ghost">Ver planos</a>
       </div>
+      <p style="margin-top:16px; font-size:14px; color:rgba(255,255,255,0.7);">30 dias grátis · Sem cartão · Onboarding guiado da primeira carga</p>
     </div>
   </section>
 
@@ -243,7 +270,7 @@
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-          <div><h4>WhatsApp transacional</h4><p>Dispare mensagens transacionais de WhatsApp via SFMC com definitions gerenciadas e prontas para uso.</p></div>
+          <div><h4>WhatsApp transacional</h4><p>Dispare mensagens transacionais de WhatsApp via SFMC com definitions gerenciadas e prontas para uso — inclusive opt-in direto da Journey.</p></div>
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></div>
@@ -256,6 +283,14 @@
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
           <div><h4>Logs e rastreabilidade</h4><p>Histórico completo de operações com status, tentativas e correlation ID para auditoria e suporte.</p></div>
+        </div>
+        <div class="feat">
+          <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7"/><circle cx="18" cy="6" r="3"/><path d="M15.5 7.5l-7 0"/></svg></div>
+          <div><h4>Topsort e seu CRM</h4><p>Sincronização pronta com Topsort; CRM, e-commerce ou ERP conectam pela mesma API REST, sem integração ponto a ponto com o SFMC.</p></div>
+        </div>
+        <div class="feat">
+          <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div><h4>Multi-BU</h4><p>Várias Business Units com credenciais separadas, throttle e limites por BU, num painel só.</p></div>
         </div>
       </div>
     </div>
@@ -288,12 +323,77 @@
     </div>
   </section>
 
+  <!-- ===== Segurança ===== -->
+  <section class="block" id="seguranca">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Segurança</span>
+        <h2>Seguro por padrão</h2>
+        <p>Feito para operar dados de clientes em produção, com controle fino de quem acessa o quê.</p>
+      </div>
+      <div class="sec-grid">
+        <div class="sec">
+          <div class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+          <h4>Chaves hashed</h4><p>API keys guardadas só em hash. Nem nós conseguimos ler a sua chave depois de criada.</p>
+        </div>
+        <div class="sec">
+          <div class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></div>
+          <h4>Rate limit e throttle</h4><p>Limite por chave e por BU protege a sua conta SFMC de picos e de uso indevido.</p>
+        </div>
+        <div class="sec">
+          <div class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/></svg></div>
+          <h4>Desligue com um clique</h4><p>Chave mestra por cliente e por BU: corta todo o acesso na hora, sem apagar configuração.</p>
+        </div>
+        <div class="sec">
+          <div class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h4>Auditoria e SSO</h4><p>Logs de cada operação com correlation ID e login no painel com Google ou Microsoft.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Planos (resumo; detalhes e form em /acesso) ===== -->
+  <section class="block" id="planos" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Planos</span>
+        <h2>Preço simples, por volume e BUs</h2>
+        <p>Todos os planos incluem a API completa, o painel e 30 dias grátis.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <div class="pdesc">Para quem está começando a integrar a primeira BU.</div>
+          <div class="price">R$ 490<small>/mês</small></div>
+          <ul><li>Até 100 mil requisições / mês</li><li>1 Business Unit</li><li>Suporte por e-mail</li></ul>
+          <a href="/acesso#acesso" class="btn btn-outline">Começar teste grátis</a>
+        </div>
+        <div class="plan feature">
+          <span class="ptag">Mais popular</span>
+          <h3>Pro</h3>
+          <div class="pdesc">Para operações com várias BUs e volume constante.</div>
+          <div class="price">R$ 1.900<small>/mês</small></div>
+          <ul><li>Até 2 milhões de requisições / mês</li><li>Até 10 Business Units</li><li>Suporte prioritário</li></ul>
+          <a href="/acesso#acesso" class="btn btn-primary">Começar teste grátis</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <div class="pdesc">Para alto volume, SLA e requisitos de segurança.</div>
+          <div class="price">Sob consulta</div>
+          <ul><li>Volume sob medida</li><li>BUs ilimitadas</li><li>SLA e suporte dedicado</li></ul>
+          <a href="/acesso#acesso" class="btn btn-outline">Falar com vendas</a>
+        </div>
+      </div>
+      <p class="plans-foot">Valores em reais, por mês. <a href="/acesso#precos">Ver todos os detalhes dos planos →</a></p>
+    </div>
+  </section>
+
   <!-- ===== CTA ===== -->
   <section class="block" id="contato">
     <div class="wrap">
       <div class="cta-block">
         <h2>Pronto para simplificar sua integração?</h2>
-        <p>Teste grátis por 30 dias, sem cartão. Ou fale com a gente e descubra como o MCBridge pode acelerar seus projetos com o Salesforce Marketing Cloud.</p>
+        <p>Teste grátis por 30 dias, sem cartão, com onboarding guiado da primeira carga. Resposta em até 1 dia útil.</p>
         <div class="actions">
           <a href="/acesso#acesso" class="btn btn-primary">Teste grátis 30 dias</a>
           <a href="https://api.mcbridge.com.br/docs.html" class="btn btn-ghost">Ver documentação</a>
@@ -332,6 +432,7 @@
         <div class="foot-links">
           <a href="https://api.mcbridge.com.br/docs.html">Documentação</a>
           <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#planos">Planos</a>
           <a href="mailto:contato@mcbridge.com.br">Contato</a>
         </div>
         <div class="foot-copy">
