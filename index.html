@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCBridge — Middleware para Salesforce Marketing Cloud</title>
-  <meta name="description" content="MCBridge é o middleware que abstrai a complexidade do Salesforce Marketing Cloud: autenticação, atomicidade de dados e rastreabilidade ponta a ponta em uma API simples." />
+  <meta name="description" content="MCBridge é o middleware que abstrai a complexidade do Salesforce Marketing Cloud: autenticação, cargas confiáveis e rastreabilidade ponta a ponta em uma API simples." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     :root {
@@ -237,8 +237,8 @@
           <div class="ico">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="M21 4v5h-5"/></svg>
           </div>
-          <h3>Atomicidade de dados</h3>
-          <p>Upserts em Data Extensions de forma atômica, com retries automáticos. Ou o lote inteiro entra, ou nada entra — sem registros pela metade nem estados inconsistentes.</p>
+          <h3>Cargas confiáveis</h3>
+          <p>O payload é validado antes do envio. Se houver erro de estrutura, nada vai para o SFMC. Em cargas grandes, você acompanha quantos registros entraram e quantos falharam, com retries automáticos.</p>
         </div>
         <div class="card">
           <div class="ico">
@@ -262,7 +262,7 @@
       <div class="grid grid-2">
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
-          <div><h4>Upsert atômico</h4><p>Insira ou atualize registros em Data Extensions em lote, com garantia de consistência e retries.</p></div>
+          <div><h4>Upsert em lote</h4><p>Insira ou atualize registros em Data Extensions em lote. O payload é validado antes do envio e, se o SFMC recusar alguma linha, a resposta mostra o que entrou e o que foi recusado.</p></div>
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div>
@@ -434,6 +434,7 @@
           <a href="#funcionalidades">Funcionalidades</a>
           <a href="#planos">Planos</a>
           <a href="mailto:contato@mcbridge.com.br">Contato</a>
+          <a href="/privacidade/">Privacidade</a>
         </div>
         <div class="foot-copy">
           MCBridge não é afiliado à Salesforce, Inc.

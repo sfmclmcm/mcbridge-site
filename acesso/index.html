@@ -38,7 +38,7 @@
 
 <style>
   :root{
-    --navy:#163C6C; --navy-700:#112f54; --blue:#1A95FE; --blue-600:#1577D6;
+    --navy:#032D60; --navy-700:#021f45; --blue:#0176D3; --blue-600:#0176D3;
     --ink:#0f1b2d; --muted:#5b6b82; --line:#e4e9f1; --bg:#ffffff; --bg-soft:#f5f8fc;
     --ok:#1aa06d; --radius:14px; --maxw:1120px;
     --shadow:0 1px 2px rgba(16,30,54,.04),0 8px 28px rgba(16,30,54,.07);
@@ -53,7 +53,7 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;
     border-radius:10px;padding:.8rem 1.25rem;border:1px solid transparent;cursor:pointer;font-size:1rem;transition:.15s}
   .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue-600)}
+  .btn-primary:hover{background:#1B96FF}
   .btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
   .btn-ghost:hover{border-color:#c9d4e4}
   .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
@@ -73,8 +73,8 @@
       radial-gradient(1100px 420px at 80% -10%, rgba(26,149,254,.14), transparent 60%),
       linear-gradient(180deg,var(--bg-soft),#fff);
     border-bottom:1px solid var(--line)}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:72px 0 64px}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:48px 0}}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:64px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}}
   .hero h1{font-size:clamp(2rem,4.4vw,3.1rem);color:var(--navy);margin:.6rem 0 1rem}
   .hero p.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1.6rem;max-width:36ch}
   .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
@@ -140,7 +140,25 @@
   .confirm h3{color:var(--navy);font-size:1.4rem;margin-bottom:.5rem}
   .confirm p{color:var(--muted);margin:0 auto;max-width:34ch}
 
-  /* Footer */
+
+  /* ===== Cabeçalho e rodapé: idênticos aos da home (mcbridge.com.br) ===== */
+  .sh-header{position:sticky;top:0;z-index:50;background:rgba(3,45,96,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .sh-nav{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .sh-brand{display:flex;align-items:center}
+  .sh-links{display:flex;align-items:center;gap:8px}
+  .sh-links a{color:rgba(255,255,255,.78);font-size:14px;padding:8px 14px;border-radius:8px;transition:color .15s,background .15s;text-decoration:none}
+  .sh-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .sh-links a.cta{background:#0176D3;color:#fff;font-weight:600}
+  .sh-links a.cta:hover{background:#1B96FF}
+  @media(max-width:860px){.sh-links a:not(.cta){display:none}}
+  .sh-footer{background:#032D60;color:rgba(255,255,255,.7);padding:44px 0}
+  .sh-foot{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .sh-foot-links{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+  .sh-foot-links a{color:rgba(255,255,255,.7);transition:color .15s;text-decoration:none}
+  .sh-foot-links a:hover{color:#fff}
+  .sh-foot-copy{width:100%;border-top:1px solid rgba(255,255,255,.1);margin-top:22px;padding-top:20px;font-size:13px;color:rgba(255,255,255,.5)}
+
+  /* Footer (antigo, nao usado) */
   footer{background:var(--navy);color:#cdddf2;padding:48px 0 28px}
   .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
   footer .brand{color:#fff}
@@ -154,17 +172,36 @@
 </head>
 <body>
 
-<!-- ===================== HEADER ===================== -->
-<header class="nav">
-  <div class="wrap nav-row">
-    <a class="brand" href="/" aria-label="MCBridge">
-      <span class="mark">M</span> MCBridge
+<!-- ===================== HEADER (igual à home) ===================== -->
+<header class="sh-header">
+  <div class="sh-nav">
+    <a href="/" class="sh-brand" aria-label="MCBridge">
+        <svg width="124" height="37" viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MCBridge">
+          <defs>
+            <linearGradient id="mcbArcHA" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1B96FF"/>
+              <stop offset="100%" stop-color="#0176D3"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="14" width="3" height="10" rx="1" fill="#0176D3"/>
+          <rect x="43" y="14" width="3" height="10" rx="1" fill="#0176D3"/>
+          <path d="M5 15 Q25 3 44 15" fill="none" stroke="url(#mcbArcHA)" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="2" y="18" width="46" height="2.5" rx="1.2" fill="#0176D3"/>
+          <line x1="13" y1="10" x2="13" y2="18" stroke="#1B96FF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="5" x2="25" y2="18" stroke="#1B96FF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="37" y1="10" x2="37" y2="18" stroke="#1B96FF" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="13" cy="10" r="1.8" fill="#1B96FF"/>
+          <circle cx="25" cy="5" r="1.8" fill="#1B96FF"/>
+          <circle cx="37" cy="10" r="1.8" fill="#1B96FF"/>
+          <text x="56" y="22" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1B96FF">MC</text>
+          <text x="74" y="22" font-family="Georgia,serif" font-size="14" font-weight="300" fill="white">Bridge</text>
+        </svg>
     </a>
-    <nav class="nav-links">
-      <a class="hide-sm" href="#recursos">Recursos</a>
+    <nav class="sh-links">
+      <a href="#recursos">Recursos</a>
       <a href="#precos">Preços</a>
-      <a class="hide-sm" href="https://api.mcbridge.com.br/docs.html">Docs</a>
-      <a class="btn btn-primary" href="#acesso" style="padding:.5rem 1rem">Teste grátis</a>
+      <a href="https://api.mcbridge.com.br/docs.html">Documentação</a>
+      <a href="#acesso" class="cta">Teste grátis 30 dias</a>
     </nav>
   </div>
 </header>
@@ -189,9 +226,11 @@
       <div class="mock-body">
         <div><span class="m"># carga em massa numa Data Extension</span></div>
         <div><span class="k">POST</span> /v1/de/upsert</div>
-        <div>&nbsp;&nbsp;"bu": <span class="s">"minha-bu"</span>,</div>
-        <div>&nbsp;&nbsp;"rows": <span class="s">[ 50.000 registros ]</span></div>
-        <div><span class="m">→ 202 Accepted · job enfileirado</span></div>
+        <div>&nbsp;&nbsp;"externalKey": <span class="s">"CLIENTES_DE"</span>,</div>
+        <div>&nbsp;&nbsp;"records": <span class="s">[ 50.000 registros ]</span></div>
+        <div><span class="m">→ 202 Accepted</span></div>
+        <div>&nbsp;&nbsp;"job_id": <span class="s">"job-272e…"</span>, "status": <span class="s">"queued"</span>,</div>
+        <div>&nbsp;&nbsp;"items_total": <span class="s">50000</span></div>
         <div>&nbsp;</div>
         <div><span class="k">GET</span> /v1/jobs/{id} <span class="m">→ completed ✓</span></div>
       </div>
@@ -273,7 +312,7 @@
           <div class="err" data-for="bus">Selecione a quantidade de BUs.</div>
         </div>
         <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%;margin-top:4px">Começar teste grátis</button>
-        <p class="form-note">Ao enviar, você concorda em ser contatado sobre o MCBridge. Nada de spam.</p>
+        <p class="form-note">Ao enviar, você concorda em ser contatado sobre o MCBridge, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Nada de spam.</p>
       </form>
 
       <!-- Tela de confirmação (item 2) -->
@@ -287,26 +326,43 @@
 </section>
 
 <!-- ===================== FOOTER (item 7) ===================== -->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="brand"><span class="mark">M</span> MCBridge</div>
-        <p style="color:#9fb6d4;font-size:.9rem;margin:.7rem 0 0;max-width:34ch">Middleware de integração para o Salesforce Marketing Cloud. Uma solução Bridgenow.</p>
-      </div>
-      <div class="foot-links">
-        <a href="#recursos">Recursos</a>
-        <a href="#precos">Preços</a>
-        <a href="https://api.mcbridge.com.br/docs.html">Documentação</a>
-        <a href="#acesso">Teste grátis</a>
-      </div>
+<footer class="sh-footer">
+  <div class="sh-foot">
+    <div class="sh-brand">
+          <svg width="120" height="36" viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MCBridge">
+            <defs>
+              <linearGradient id="mcbArcFA" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1B96FF"/>
+                <stop offset="100%" stop-color="#0176D3"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="14" width="3" height="10" rx="1" fill="#0176D3"/>
+            <rect x="43" y="14" width="3" height="10" rx="1" fill="#0176D3"/>
+            <path d="M5 15 Q25 3 44 15" fill="none" stroke="url(#mcbArcFA)" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="2" y="18" width="46" height="2.5" rx="1.2" fill="#0176D3"/>
+            <line x1="13" y1="10" x2="13" y2="18" stroke="#1B96FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="25" y1="5" x2="25" y2="18" stroke="#1B96FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="37" y1="10" x2="37" y2="18" stroke="#1B96FF" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="13" cy="10" r="1.8" fill="#1B96FF"/>
+            <circle cx="25" cy="5" r="1.8" fill="#1B96FF"/>
+            <circle cx="37" cy="10" r="1.8" fill="#1B96FF"/>
+            <text x="56" y="22" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1B96FF">MC</text>
+            <text x="74" y="22" font-family="Georgia,serif" font-size="14" font-weight="300" fill="white">Bridge</text>
+          </svg>
     </div>
-    <div class="disclaimer">
-      MCBridge e Bridgenow são marcas independentes. <strong>Não somos afiliados, patrocinados ou endossados pela Salesforce, Inc.</strong> Salesforce, Marketing Cloud e produtos relacionados são marcas da Salesforce, Inc.<br/>
-      © <span id="year"></span> MCBridge · Bridgenow. Todos os direitos reservados.
+    <div class="sh-foot-links">
+      <a href="/">Início</a>
+      <a href="https://api.mcbridge.com.br/docs.html">Documentação</a>
+      <a href="#precos">Planos</a>
+      <a href="mailto:contato@mcbridge.com.br">Contato</a>
+      <a href="/privacidade/">Privacidade</a>
+    </div>
+    <div class="sh-foot-copy">
+      MCBridge não é afiliado à Salesforce, Inc. · © <span class="sh-year"></span> MCBridge · Bridgenow
     </div>
   </div>
 </footer>
+<script>document.querySelectorAll('.sh-year').forEach(e=>e.textContent=new Date().getFullYear())</script>
 
 <script>
 /* ============================================================
@@ -375,7 +431,7 @@ const PRICING = [
     </div>`).join('');
 })();
 
-document.getElementById('year').textContent = new Date().getFullYear();
+var _y=document.getElementById('year'); if(_y) _y.textContent = new Date().getFullYear();
 
 /* ============================================================
    FORM "Teste grátis" — item 2
