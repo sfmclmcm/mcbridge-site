@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCBridge — Middleware para Salesforce Marketing Cloud</title>
-  <meta name="description" content="MCBridge é o middleware que abstrai a complexidade do Salesforce Marketing Cloud: autenticação, atomicidade de dados e rastreabilidade ponta a ponta em uma API simples." />
+  <meta name="description" content="MCBridge é o middleware que abstrai a complexidade do Salesforce Marketing Cloud: autenticação, cargas confiáveis e rastreabilidade ponta a ponta em uma API simples." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     :root {
@@ -208,7 +208,7 @@
     <div class="wrap">
       <span class="eyebrow">Middleware para Salesforce Marketing Cloud</span>
       <h1>MCBridge: a ponte entre seus sistemas e o <span class="accent">Salesforce Marketing Cloud</span></h1>
-      <p class="sub">Uma API única e previsível que abstrai a complexidade do SFMC — autenticação, cargas em massa em Data Extensions, eventos e envios — com integrações prontas para Topsort e WhatsApp, e seu CRM ou e-commerce conectado pela API REST.</p>
+      <p class="sub">Uma API única e previsível que abstrai a complexidade do SFMC — autenticação, cargas em massa em Data Extensions, eventos e envios — com WhatsApp transacional pronto e seu CRM ou e-commerce conectado pela API REST.</p>
       <div class="hero-actions">
         <a href="/acesso#acesso" class="btn btn-primary">Teste grátis 30 dias</a>
         <a href="#planos" class="btn btn-ghost">Ver planos</a>
@@ -237,8 +237,8 @@
           <div class="ico">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="M21 4v5h-5"/></svg>
           </div>
-          <h3>Atomicidade de dados</h3>
-          <p>Upserts em Data Extensions de forma atômica, com retries automáticos. Ou o lote inteiro entra, ou nada entra — sem registros pela metade nem estados inconsistentes.</p>
+          <h3>Cargas confiáveis</h3>
+          <p>O payload é validado antes do envio. Se houver erro de estrutura, nada vai para o SFMC. Em cargas grandes, você acompanha quantos registros entraram e quantos falharam, com retries automáticos.</p>
         </div>
         <div class="card">
           <div class="ico">
@@ -262,7 +262,7 @@
       <div class="grid grid-2">
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
-          <div><h4>Upsert atômico</h4><p>Insira ou atualize registros em Data Extensions em lote, com garantia de consistência e retries.</p></div>
+          <div><h4>Upsert em lote</h4><p>Insira ou atualize registros em Data Extensions em lote. O payload é validado antes do envio e, se o SFMC recusar alguma linha, a resposta mostra o que entrou e o que foi recusado.</p></div>
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div>
@@ -270,7 +270,7 @@
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-          <div><h4>WhatsApp transacional</h4><p>Dispare mensagens transacionais de WhatsApp via SFMC com definitions gerenciadas e prontas para uso — inclusive opt-in direto da Journey.</p></div>
+          <div><h4>WhatsApp transacional</h4><p>Dispare mensagens transacionais de WhatsApp via SFMC com definitions gerenciadas e prontas para uso.</p></div>
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></div>
@@ -286,7 +286,7 @@
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7"/><circle cx="18" cy="6" r="3"/><path d="M15.5 7.5l-7 0"/></svg></div>
-          <div><h4>Topsort e seu CRM</h4><p>Sincronização pronta com Topsort; CRM, e-commerce ou ERP conectam pela mesma API REST, sem integração ponto a ponto com o SFMC.</p></div>
+          <div><h4>Seu CRM e e-commerce</h4><p>CRM, e-commerce ou ERP conectam pela mesma API REST, sem integração ponto a ponto com o SFMC.</p></div>
         </div>
         <div class="feat">
           <div class="fico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
@@ -334,7 +334,7 @@
       <div class="sec-grid">
         <div class="sec">
           <div class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
-          <h4>Chaves hashed</h4><p>API keys guardadas só em hash. Nem nós conseguimos ler a sua chave depois de criada.</p>
+          <h4>Chaves hashed e IP allowlist</h4><p>API keys guardadas só em hash, e cada key pode aceitar só os IPs dos seus servidores.</p>
         </div>
         <div class="sec">
           <div class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></div>
@@ -434,6 +434,7 @@
           <a href="#funcionalidades">Funcionalidades</a>
           <a href="#planos">Planos</a>
           <a href="mailto:contato@mcbridge.com.br">Contato</a>
+          <a href="/privacidade/">Privacidade</a>
         </div>
         <div class="foot-copy">
           MCBridge não é afiliado à Salesforce, Inc.
